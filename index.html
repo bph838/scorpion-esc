@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scorpion ESC Log Viewer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 18l6-8 6 10 5-14 4 12 3-6 4 6' fill='none' stroke='%234cc9f0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <aside id="side">
+    <header>
+      <h1>Scorpion ESC <span>log viewer</span></h1>
+    </header>
+    <label id="drop" for="file">
+      <strong>Drop CSV logs here</strong>
+      <span>or click to browse · stays in your browser</span>
+      <input id="file" type="file" accept=".csv,.txt,text/csv" multiple hidden />
+    </label>
+    <div id="tree" role="tree"></div>
+    <p class="hint">Click a flight to view it alone. Tick boxes to compare several (aligned at flight start).</p>
+  </aside>
+  <main id="main">
+    <div id="toolbar">
+      <div id="chips"></div>
+      <div class="opts">
+        <div class="seg" id="mode">
+          <button data-mode="stacked" class="on">Stacked</button>
+          <button data-mode="overlay">Overlay</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="trim" checked /> Trim idle</label>
+      </div>
+    </div>
+    <div id="chart"></div>
+    <div id="stats"></div>
+  </main>
+</body>
+</html>
